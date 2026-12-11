@@ -2,6 +2,7 @@
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from "react";
 import type { User } from "@supabase/supabase-js";
+import { ForgotPassword, PasswordRecoveryDialog, isRecoveryLink } from "@/components/PasswordReset";
 import { categories, peso, products as defaultProducts, type Category, type Product } from "@/data";
 import { getSupabaseAdminClient } from "@/lib/supabase/client";
 import { mapProductRow } from "@/lib/store-sync";
@@ -67,6 +68,7 @@ export default function AdminDashboard() {
   const [password, setPassword] = useState("");
   const [authError, setAuthError] = useState("");
   const [authBusy, setAuthBusy] = useState(false);
+  const [recoveryOpen, setRecoveryOpen] = useState(false);
 
   const [tab, setTab] = useState<AdminTab>("overview");
   const [products, setProducts] = useState<Product[]>([]);
@@ -247,12 +249,14 @@ export default function AdminDashboard() {
       setCheckingAuth(false);
       return;
     }
+    if (isRecoveryLink()) setRecoveryOpen(true);
     supabase.auth.getUser().then(({ data }) => {
       void verifyAdminAndLoad(data.user ?? null);
     });
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "PASSWORD_RECOVERY") setRecoveryOpen(true);
       void verifyAdminAndLoad(session?.user ?? null);
     });
     return () => subscription.unsubscribe();
@@ -484,9 +488,14 @@ export default function AdminDashboard() {
     );
   }
 
+  const recoveryDialog = recoveryOpen ? (
+    <PasswordRecoveryDialog supabase={supabase} onClose={() => setRecoveryOpen(false)} />
+  ) : null;
+
   if (supabase && !user) {
     return (
       <main className="min-h-screen flex items-center justify-center p-6 bg-[var(--paper)] text-[var(--green)]">
+        {recoveryDialog}
         <div className="max-w-md w-full p-8 border border-[var(--line)] rounded-md bg-white space-y-6">
           <div>
             <p className="eyebrow">SARI SCHOOL SUPPLIES · INTERNAL</p>
@@ -529,6 +538,7 @@ export default function AdminDashboard() {
               {authBusy ? "Signing in..." : "Sign in to Admin"}
             </button>
           </form>
+          <ForgotPassword supabase={supabase} redirectPath="/admin" initialEmail={email} />
         </div>
       </main>
     );
@@ -537,6 +547,7 @@ export default function AdminDashboard() {
   if (!isAdmin) {
     return (
       <main className="min-h-screen flex items-center justify-center p-6 bg-[var(--paper)] text-[var(--green)]">
+        {recoveryDialog}
         <div className="max-w-md w-full p-8 border border-[var(--line)] rounded-md bg-white space-y-4">
           <p className="eyebrow">ACCESS DENIED</p>
           <h1 className="text-3xl font-serif">Not an admin account</h1>
@@ -761,6 +772,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[var(--paper)] text-[var(--green)]">
+      {recoveryDialog}
       {/* Top Admin Bar */}
       <div className="border-b border-[var(--line)] bg-[var(--deep)] text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4">
         <div>

@@ -2,6 +2,7 @@
 
 import { Component, FormEvent, ReactNode, useEffect, useMemo, useRef, useState } from "react"
 import type { SupabaseClient, User } from "@supabase/supabase-js"
+import { ForgotPassword, PasswordRecoveryDialog, isRecoveryLink } from "@/components/PasswordReset"
 import { categories, categoryDescriptions, peso, products as defaultProducts, Product, stockLabel } from "@/data"
 import { getSupabaseBrowserClient, isSupabaseConfigured } from "@/lib/supabase/client"
 import type { Cart, Order, OrderItem, OrderStatus, PaymentMethod, ProfileInfo, ReturnRequest, SavedAddress, ShippingMethod } from "@/lib/store-types"
@@ -140,6 +141,7 @@ export default function Storefront({initialProducts = defaultProducts}:{initialP
   const [products,setProducts] = useState<Product[]>(initialProducts)
   const supabase = useMemo(()=>getSupabaseBrowserClient(),[])
   const [user,setUser]=useState<User|null>(null)
+  const [recoveryOpen,setRecoveryOpen]=useState(false)
   const [page,setPage]=useState<Page>("home"),[chosen,setChosen]=useState(products[0]?.id ?? defaultProducts[0].id),[menu,setMenu]=useState(false)
   const [category,setCategory]=useState("All"),[search,setSearch]=useState(""),[toast,setToast]=useState("")
   // Everything below is stored per customer (user id) so two people sharing one browser never see each other's data.
@@ -196,8 +198,10 @@ export default function Storefront({initialProducts = defaultProducts}:{initialP
         for(const id of guestWishes) if(!(data && data.wishes.includes(id))) void syncWishlistItem(supabase,u.id,id,true)
       } catch {}
     }
+    if(isRecoveryLink()) setRecoveryOpen(true)
     supabase.auth.getUser().then(({data})=>syncForUser(data.user ?? null))
-    const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>{
+    const {data:{subscription}}=supabase.auth.onAuthStateChange((event,session)=>{
+      if(event==="PASSWORD_RECOVERY") setRecoveryOpen(true)
       syncForUser(session?.user ?? null)
     })
     const productChannel = supabase
@@ -411,6 +415,8 @@ export default function Storefront({initialProducts = defaultProducts}:{initialP
         <button className="notification-footer" onClick={()=>{setNoticeOpen(false);go("account")}}>View order history →</button>
       </div>}
     </header>
+
+    {recoveryOpen&&<PasswordRecoveryDialog supabase={supabase} onClose={()=>setRecoveryOpen(false)}/>}
 
     <main>
       <Boundary>
@@ -903,6 +909,7 @@ function Checkout({user,supabase,profile,address,go,items,cart,subtotal,promoDis
             <button type="button" className="link" onClick={()=>go("cart")}>← Back to cart</button>
           </div>
         </form>
+        {authMode==="signin"&&<ForgotPassword supabase={supabase} redirectPath="/" initialEmail={authEmail}/>}
       </div>
     </section>
   }
@@ -1155,7 +1162,7 @@ function Account({user,supabase,profile,setProfile,address,setAddress,orders,set
       if(authMode==="signin"){
         const {error}=await supabase.auth.signInWithPassword({email:authEmail.trim(),password:authPassword})
         if(error) setAuthError(error.message)
-        else setNotice("Signed in to your Supabase account.")
+        else setNotice("Signed in successfully.")
       } else {
         const {error}=await supabase.auth.signUp({email:authEmail.trim(),password:authPassword})
         if(error) setAuthError(error.message)
@@ -1269,7 +1276,6 @@ function Account({user,supabase,profile,setProfile,address,setAddress,orders,set
         />}
 
         {supabase&&!user&&<div className="address-card" style={{marginBottom:"2rem",marginTop:0}}>
-          <span>Supabase Account</span>
           <strong>{authMode==="signin"?"Sign in to sync your cart, wishlist & orders":"Create a customer account"}</strong>
           <form className="profile-form" style={{marginBottom:0}} onSubmit={handleAuth}>
             <div className="form-grid">
@@ -1284,6 +1290,7 @@ function Account({user,supabase,profile,setProfile,address,setAddress,orders,set
               </button>
             </div>
           </form>
+          {authMode==="signin"&&<ForgotPassword supabase={supabase} redirectPath="/" initialEmail={authEmail}/>}
         </div>}
 
         {["All", "To Pay", "To Ship", "To Receive", "Completed", "Return/Refund", "Cancelled"].includes(tab)&&<>
