@@ -1,0 +1,181 @@
+customer_id,first_name,last_name,email,phone,city,province
+C0001,Dante,Torres,dante.torres1@example.com,09794923749,Bacolod City,Negros Occidental
+C0002,Jessa,Navarro,jessa.navarro2@example.com,09339749960,Victorias City,Negros Occidental
+C0003,Nina,Torres,nina.torres3@example.com,09551631864,Victorias City,Negros Occidental
+C0004,Aira,Flores,aira.flores4@example.com,09884410270,Iloilo City,Iloilo
+C0005,Lorna,Cruz,lorna.cruz5@example.com,09930080574,Iloilo City,Iloilo
+C0006,Ella,Santos,ella.santos6@example.com,09759496827,Silay City,Negros Occidental
+C0007,Rhea,Flores,rhea.flores7@example.com,09205282126,Bacolod City,Negros Occidental
+C0008,Lorna,Aquino,lorna.aquino8@example.com,09437405251,Talisay City,Negros Occidental
+C0009,Paolo,Lopez,paolo.lopez9@example.com,09482935044,Bacolod City,Negros Occidental
+C0010,Dante,Aquino,dante.aquino10@example.com,09181947868,Iloilo City,Iloilo
+C0011,Angel,Torres,angel.torres11@example.com,09677742599,Iloilo City,Iloilo
+C0012,Rey,Garcia,rey.garcia12@example.com,09792343406,Bacolod City,Negros Occidental
+C0013,Ken,Gaje,ken.gaje13@example.com,09126563621,Iloilo City,Iloilo
+C0014,Mika,Lopez,mika.lopez14@example.com,09595072848,Iloilo City,Iloilo
+C0015,Joshua,Navarro,joshua.navarro15@example.com,09728909716,Talisay City,Negros Occidental
+C0016,Jessa,Ramos,jessa.ramos16@example.com,09643698561,Silay City,Negros Occidental
+C0017,Nina,Navarro,nina.navarro17@example.com,09627240211,Iloilo City,Iloilo
+C0018,Dante,Gaje,dante.gaje18@example.com,09550935218,Talisay City,Negros Occidental
+C0019,Lorna,Torres,lorna.torres19@example.com,09656184557,Silay City,Negros Occidental
+C0020,Ken,Dela Cruz,ken.delacruz20@example.com,09922299757,Iloilo City,Iloilo
+C0021,Juan,Bautista,juan.bautista21@example.com,09661799480,Bacolod City,Negros Occidental
+C0022,Jessa,Bautista,jessa.bautista22@example.com,09768199946,Victorias City,Negros Occidental
+C0023,Mark,Mendoza,mark.mendoza23@example.com,09345808782,Talisay City,Negros Occidental
+C0024,Jessa,Aquino,jessa.aquino24@example.com,09852378759,Iloilo City,Iloilo
+C0025,Lorna,Bautista,lorna.bautista25@example.com,09685868185,Talisay City,Negros Occidental
+C0026,Joshua,Aquino,joshua.aquino26@example.com,09430312277,Bacolod City,Negros Occidental
+C0027,Dante,Bautista,dante.bautista27@example.com,09614207339,Silay City,Negros Occidental
+C0028,Joshua,Ramos,joshua.ramos28@example.com,09317466370,Iloilo City,Iloilo
+C0029,Paolo,Santos,paolo.santos29@example.com,09135550805,Bacolod City,Negros Occidental
+C0030,Nina,Mendoza,nina.mendoza30@example.com,09962801954,Bacolod City,Negros Occidental
+C0031,Lorna,Lopez,lorna.lopez31@example.com,09314573957,Silay City,Negros Occidental
+C0032,Lorna,Mendoza,lorna.mendoza32@example.com,09648968520,Bacolod City,Negros Occidental
+C0033,Lorna,Cruz,lorna.cruz33@example.com,09566250364,Iloilo City,Iloilo
+C0034,Juan,Flores,juan.flores34@example.com,09411459385,Silay City,Negros Occidental
+C0035,Jessa,Mendoza,jessa.mendoza35@example.com,09840165814,Bacolod City,Negros Occidental
+C0036,Dante,Gaje,dante.gaje36@example.com,09586319898,Iloilo City,Iloilo
+C0037,Kristine,Ramos,kristine.ramos37@example.com,09881656535,Kabankalan City,Negros Occidental
+C0038,Angel,Aquino,angel.aquino38@example.com,09386115836,Talisay City,Negros Occidental
+C0039,Mika,Reyes,mika.reyes39@example.com,09308935783,Victorias City,Negros Occidental
+C0040,Bea,Garcia,bea.garcia40@example.com,09582534007,Iloilo City,Iloilo
+C0041,Angel,Santos,angel.santos41@example.com,09584504869,Victorias City,Negros Occidental
+C0042,Angel,Villanueva,angel.villanueva42@example.com,09952304698,Silay City,Negros Occidental
+C0043,Jessa,Villanueva,jessa.villanueva43@example.com,09147952316,Bacolod City,Negros Occidental
+C0044,Paolo,Aquino,paolo.aquino44@example.com,09913532746,Iloilo City,Iloilo
+C0045,Mark,Santos,mark.santos45@example.com,09436556570,Bago City,Negros Occidental
+C0046,Ken,Cruz,ken.cruz46@example.com,09628269078,Bago City,Negros Occidental
+C0047,Mark,Torres,mark.torres47@example.com,09339366764,Iloilo City,Iloilo
+C0048,Mark,Villanueva,mark.villanueva48@example.com,09843616058,Talisay City,Negros Occidental
+C0049,Angel,Ramos,angel.ramos49@example.com,09817855328,Silay City,Negros Occidental
+C0050,Mark,Cruz,mark.cruz50@example.com,09940107553,Bacolod City,Negros Occidental
+C0051,Rhea,Torres,rhea.torres51@example.com,09542423666,Victorias City,Negros Occidental
+C0052,Mark,Torres,mark.torres52@example.com,09966410626,Talisay City,Negros Occidental
+C0053,Maria,Reyes,maria.reyes53@example.com,09518059205,Bacolod City,Negros Occidental
+C0054,Juan,Flores,juan.flores54@example.com,09472607569,Victorias City,Negros Occidental
+C0055,Maria,Santos,maria.santos55@example.com,09648024772,Bago City,Negros Occidental
+C0056,Rhea,Mendoza,rhea.mendoza56@example.com,09450085734,Talisay City,Negros Occidental
+C0057,Lorna,Mendoza,lorna.mendoza57@example.com,09713770386,Victorias City,Negros Occidental
+C0058,Kristine,Garcia,kristine.garcia58@example.com,09734862558,Bago City,Negros Occidental
+C0059,Bea,Villanueva,bea.villanueva59@example.com,09461227007,Silay City,Negros Occidental
+C0060,Ella,Aquino,ella.aquino60@example.com,09863304466,Talisay City,Negros Occidental
+C0061,Joshua,Santos,joshua.santos61@example.com,09309910014,Bacolod City,Negros Occidental
+C0062,Kristine,Santos,kristine.santos62@example.com,09796032518,Bago City,Negros Occidental
+C0063,Juan,Mendoza,juan.mendoza63@example.com,09910363366,Silay City,Negros Occidental
+C0064,Lorna,Bautista,lorna.bautista64@example.com,09828678324,Bago City,Negros Occidental
+C0065,Mark,Aquino,mark.aquino65@example.com,09669015044,Victorias City,Negros Occidental
+C0066,Dante,Navarro,dante.navarro66@example.com,09247877615,Bacolod City,Negros Occidental
+C0067,Kristine,Ramos,kristine.ramos67@example.com,09392924176,Bacolod City,Negros Occidental
+C0068,Bea,Flores,bea.flores68@example.com,09184459259,Talisay City,Negros Occidental
+C0069,Kristine,Lopez,kristine.lopez69@example.com,09287577279,Talisay City,Negros Occidental
+C0070,Lorna,Cruz,lorna.cruz70@example.com,09975093151,Bacolod City,Negros Occidental
+C0071,Rey,Garcia,rey.garcia71@example.com,09449813560,Talisay City,Negros Occidental
+C0072,Rey,Reyes,rey.reyes72@example.com,09666132360,Silay City,Negros Occidental
+C0073,Paolo,Flores,paolo.flores73@example.com,09201539514,Iloilo City,Iloilo
+C0074,Ella,Santos,ella.santos74@example.com,09199986403,Iloilo City,Iloilo
+C0075,Carlo,Ramos,carlo.ramos75@example.com,09685253883,Victorias City,Negros Occidental
+C0076,Kristine,Santos,kristine.santos76@example.com,09477903604,Iloilo City,Iloilo
+C0077,Mika,Torres,mika.torres77@example.com,09837829360,Iloilo City,Iloilo
+C0078,Aira,Dela Cruz,aira.delacruz78@example.com,09217782500,Silay City,Negros Occidental
+C0079,Paolo,Torres,paolo.torres79@example.com,09906644511,Bago City,Negros Occidental
+C0080,John,Villanueva,john.villanueva80@example.com,09416431845,Silay City,Negros Occidental
+C0081,Aira,Garcia,aira.garcia81@example.com,09208937268,Silay City,Negros Occidental
+C0082,Jessa,Ramos,jessa.ramos82@example.com,09283905224,Iloilo City,Iloilo
+C0083,Juan,Cruz,juan.cruz83@example.com,09482524146,Bacolod City,Negros Occidental
+C0084,Kristine,Aquino,kristine.aquino84@example.com,09776550271,Iloilo City,Iloilo
+C0085,Carlo,Gaje,carlo.gaje85@example.com,09731476759,Bacolod City,Negros Occidental
+C0086,Rhea,Navarro,rhea.navarro86@example.com,09437801102,Iloilo City,Iloilo
+C0087,Paolo,Reyes,paolo.reyes87@example.com,09114893374,Bacolod City,Negros Occidental
+C0088,Paolo,Ramos,paolo.ramos88@example.com,09116567828,Talisay City,Negros Occidental
+C0089,Ella,Santos,ella.santos89@example.com,09432772643,Bacolod City,Negros Occidental
+C0090,Aira,Villanueva,aira.villanueva90@example.com,09476139084,Bacolod City,Negros Occidental
+C0091,Rey,Villanueva,rey.villanueva91@example.com,09771869953,Bacolod City,Negros Occidental
+C0092,Nina,Santos,nina.santos92@example.com,09533996299,Bago City,Negros Occidental
+C0093,John,Villanueva,john.villanueva93@example.com,09596787967,Bacolod City,Negros Occidental
+C0094,Jessa,Aquino,jessa.aquino94@example.com,09501737149,Talisay City,Negros Occidental
+C0095,Paolo,Ramos,paolo.ramos95@example.com,09413405252,Victorias City,Negros Occidental
+C0096,Mika,Santos,mika.santos96@example.com,09889615695,Kabankalan City,Negros Occidental
+C0097,Maria,Gaje,maria.gaje97@example.com,09846573366,Iloilo City,Iloilo
+C0098,Jessa,Gaje,jessa.gaje98@example.com,09924519279,Bacolod City,Negros Occidental
+C0099,Ken,Navarro,ken.navarro99@example.com,09121764845,Talisay City,Negros Occidental
+C0100,Carlo,Dela Cruz,carlo.delacruz100@example.com,09702221890,Silay City,Negros Occidental
+C0101,Jessa,Garcia,jessa.garcia101@example.com,09764614292,Bacolod City,Negros Occidental
+C0102,Juan,Garcia,juan.garcia102@example.com,09661120183,Bacolod City,Negros Occidental
+C0103,Rhea,Santos,rhea.santos103@example.com,09556093404,Talisay City,Negros Occidental
+C0104,Mika,Ramos,mika.ramos104@example.com,09512430588,Silay City,Negros Occidental
+C0105,Bea,Aquino,bea.aquino105@example.com,09335756434,Talisay City,Negros Occidental
+C0106,Kristine,Torres,kristine.torres106@example.com,09130512653,Iloilo City,Iloilo
+C0107,Aira,Aquino,aira.aquino107@example.com,09695817347,Bago City,Negros Occidental
+C0108,Paolo,Cruz,paolo.cruz108@example.com,09258573823,Talisay City,Negros Occidental
+C0109,Maria,Gaje,maria.gaje109@example.com,09681055366,Bacolod City,Negros Occidental
+C0110,Paolo,Lopez,paolo.lopez110@example.com,09248882296,Talisay City,Negros Occidental
+C0111,Ken,Reyes,ken.reyes111@example.com,09292524312,Kabankalan City,Negros Occidental
+C0112,Dante,Flores,dante.flores112@example.com,09384780802,Silay City,Negros Occidental
+C0113,Dante,Cruz,dante.cruz113@example.com,09897889115,Bacolod City,Negros Occidental
+C0114,Maria,Aquino,maria.aquino114@example.com,09360711496,Bacolod City,Negros Occidental
+C0115,Ella,Aquino,ella.aquino115@example.com,09646126839,Talisay City,Negros Occidental
+C0116,Joshua,Bautista,joshua.bautista116@example.com,09486473145,Victorias City,Negros Occidental
+C0117,Ella,Torres,ella.torres117@example.com,09990188108,Kabankalan City,Negros Occidental
+C0118,John,Lopez,john.lopez118@example.com,09485590237,Bacolod City,Negros Occidental
+C0119,Rey,Torres,rey.torres119@example.com,09971274398,Talisay City,Negros Occidental
+C0120,Ken,Gaje,ken.gaje120@example.com,09301758532,Talisay City,Negros Occidental
+C0121,Bea,Garcia,bea.garcia121@example.com,09620610912,Bacolod City,Negros Occidental
+C0122,Mika,Flores,mika.flores122@example.com,09996638904,Victorias City,Negros Occidental
+C0123,Bea,Cruz,bea.cruz123@example.com,09140272065,Silay City,Negros Occidental
+C0124,Angel,Gaje,angel.gaje124@example.com,09500284363,Bago City,Negros Occidental
+C0125,Paolo,Garcia,paolo.garcia125@example.com,09867421684,Silay City,Negros Occidental
+C0126,Maria,Torres,maria.torres126@example.com,09333133598,Iloilo City,Iloilo
+C0127,Ken,Gaje,ken.gaje127@example.com,09714856070,Iloilo City,Iloilo
+C0128,Joshua,Ramos,joshua.ramos128@example.com,09678726398,Bacolod City,Negros Occidental
+C0129,Dante,Cruz,dante.cruz129@example.com,09791539941,Kabankalan City,Negros Occidental
+C0130,Dante,Reyes,dante.reyes130@example.com,09191844356,Bago City,Negros Occidental
+C0131,Joshua,Lopez,joshua.lopez131@example.com,09687863301,Bacolod City,Negros Occidental
+C0132,Juan,Bautista,juan.bautista132@example.com,09736430284,Bacolod City,Negros Occidental
+C0133,John,Garcia,john.garcia133@example.com,09414513013,Bago City,Negros Occidental
+C0134,Rhea,Lopez,rhea.lopez134@example.com,09243886503,Bacolod City,Negros Occidental
+C0135,John,Bautista,john.bautista135@example.com,09776261406,Kabankalan City,Negros Occidental
+C0136,Nina,Aquino,nina.aquino136@example.com,09615409069,Bacolod City,Negros Occidental
+C0137,Mika,Cruz,mika.cruz137@example.com,09929326140,Kabankalan City,Negros Occidental
+C0138,Aira,Garcia,aira.garcia138@example.com,09875220321,Victorias City,Negros Occidental
+C0139,Kristine,Lopez,kristine.lopez139@example.com,09678850369,Silay City,Negros Occidental
+C0140,Maria,Navarro,maria.navarro140@example.com,09225302957,Bacolod City,Negros Occidental
+C0141,Maria,Flores,maria.flores141@example.com,09502177935,Silay City,Negros Occidental
+C0142,Rhea,Dela Cruz,rhea.delacruz142@example.com,09671372476,Bacolod City,Negros Occidental
+C0143,Nina,Dela Cruz,nina.delacruz143@example.com,09235854608,Bacolod City,Negros Occidental
+C0144,Carlo,Mendoza,carlo.mendoza144@example.com,09215312910,Bacolod City,Negros Occidental
+C0145,Angel,Ramos,angel.ramos145@example.com,09381933673,Victorias City,Negros Occidental
+C0146,Jessa,Lopez,jessa.lopez146@example.com,09609362707,Bago City,Negros Occidental
+C0147,Jessa,Torres,jessa.torres147@example.com,09657214404,Victorias City,Negros Occidental
+C0148,Mika,Aquino,mika.aquino148@example.com,09975400742,Bacolod City,Negros Occidental
+C0149,Ken,Lopez,ken.lopez149@example.com,09188636820,Talisay City,Negros Occidental
+C0150,Angel,Cruz,angel.cruz150@example.com,09631301204,Bacolod City,Negros Occidental
+C0151,Paolo,Cruz,paolo.cruz151@example.com,09810933413,Iloilo City,Iloilo
+C0152,Carlo,Ramos,carlo.ramos152@example.com,09643605526,Bacolod City,Negros Occidental
+C0153,Carlo,Navarro,carlo.navarro153@example.com,09877226485,Silay City,Negros Occidental
+C0154,Lorna,Ramos,lorna.ramos154@example.com,09436813925,Bago City,Negros Occidental
+C0155,Rey,Dela Cruz,rey.delacruz155@example.com,09839981080,Bacolod City,Negros Occidental
+C0156,Mika,Ramos,mika.ramos156@example.com,09992946454,Victorias City,Negros Occidental
+C0157,Joshua,Dela Cruz,joshua.delacruz157@example.com,09265762702,Iloilo City,Iloilo
+C0158,Ken,Aquino,ken.aquino158@example.com,09890392551,Talisay City,Negros Occidental
+C0159,Paolo,Lopez,paolo.lopez159@example.com,09997268148,Bacolod City,Negros Occidental
+C0160,Paolo,Flores,paolo.flores160@example.com,09577223641,Bacolod City,Negros Occidental
+C0161,Aira,Aquino,aira.aquino161@example.com,09387952745,Bacolod City,Negros Occidental
+C0162,Mark,Torres,mark.torres162@example.com,09929381940,Bacolod City,Negros Occidental
+C0163,Rhea,Villanueva,rhea.villanueva163@example.com,09591842424,Bacolod City,Negros Occidental
+C0164,Joshua,Santos,joshua.santos164@example.com,09690272548,Bago City,Negros Occidental
+C0165,Bea,Lopez,bea.lopez165@example.com,09202012015,Iloilo City,Iloilo
+C0166,Lorna,Navarro,lorna.navarro166@example.com,09828213898,Bago City,Negros Occidental
+C0167,Aira,Torres,aira.torres167@example.com,09325392591,Iloilo City,Iloilo
+C0168,Carlo,Santos,carlo.santos168@example.com,09529242766,Talisay City,Negros Occidental
+C0169,Maria,Gaje,maria.gaje169@example.com,09700137340,Iloilo City,Iloilo
+C0170,Mark,Lopez,mark.lopez170@example.com,09721644349,Iloilo City,Iloilo
+C0171,Bea,Flores,bea.flores171@example.com,09935587286,Bago City,Negros Occidental
+C0172,Lorna,Lopez,lorna.lopez172@example.com,09112620777,Iloilo City,Iloilo
+C0173,Ella,Aquino,ella.aquino173@example.com,09229751130,Bacolod City,Negros Occidental
+C0174,Paolo,Lopez,paolo.lopez174@example.com,09119099788,Bago City,Negros Occidental
+C0175,Rey,Torres,rey.torres175@example.com,09397329246,Iloilo City,Iloilo
+C0176,Mika,Reyes,mika.reyes176@example.com,09696748187,Bago City,Negros Occidental
+C0177,Aira,Cruz,aira.cruz177@example.com,09112233286,Iloilo City,Iloilo
+C0178,Mark,Lopez,mark.lopez178@example.com,09335583578,Kabankalan City,Negros Occidental
+C0179,John,Villanueva,john.villanueva179@example.com,09822781712,Kabankalan City,Negros Occidental
+C0180,Rhea,Reyes,rhea.reyes180@example.com,09709483275,Bacolod City,Negros Occidental
