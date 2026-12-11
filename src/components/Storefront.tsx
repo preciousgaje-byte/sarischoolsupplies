@@ -205,7 +205,7 @@ export default function Storefront({initialProducts = defaultProducts}:{initialP
       .on(
         "postgres_changes",
         { event: "*", schema: "public", table: "products" },
-        (payload: { eventType: string; old: { id: any; }; new: Record<string, unknown>; }) => {
+        (payload) => {
           if (!active) return
           if (payload.eventType === "DELETE" && payload.old?.id) {
             setProducts((prev) => prev.filter((p) => p.id !== String(payload.old.id)))
