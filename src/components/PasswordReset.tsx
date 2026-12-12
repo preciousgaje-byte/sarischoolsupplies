@@ -104,9 +104,27 @@ export function ForgotPassword({
   );
 }
 
+// Read the tokens from the reset-email link as soon as this file loads, before anything
+// else can remove them from the address bar. They are used to sign the person in if the
+// Supabase client did not already do it by itself.
+let recoveryTokens: { access_token: string; refresh_token: string } | null = null;
+if (typeof window !== "undefined") {
+  try {
+    const params = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+    const at = params.get("access_token");
+    const rt = params.get("refresh_token");
+    if (params.get("type") === "recovery" && at && rt) {
+      recoveryTokens = { access_token: at, refresh_token: rt };
+    }
+  } catch {}
+}
+
 /** True when the page was opened from a Supabase "reset password" email link. */
 export function isRecoveryLink() {
-  return typeof window !== "undefined" && window.location.hash.includes("type=recovery");
+  return (
+    recoveryTokens !== null ||
+    (typeof window !== "undefined" && window.location.hash.includes("type=recovery"))
+  );
 }
 
 /**
@@ -139,11 +157,25 @@ export function PasswordRecoveryDialog({
     setBusy(true);
     setError("");
     try {
+      // Make sure there is a signed-in session from the email link before changing the password.
+      const { data: current } = await supabase.auth.getSession();
+      if (!current.session && recoveryTokens) {
+        const { error: sessionErr } = await supabase.auth.setSession(recoveryTokens);
+        if (sessionErr) {
+          setError("This reset link has expired or was already used. Please request a new one.");
+          return;
+        }
+      }
       const { error: err } = await supabase.auth.updateUser({ password });
       if (err) {
-        setError(err.message);
+        setError(
+          /session missing/i.test(err.message)
+            ? "This reset link has expired or was already used. Please request a new one."
+            : err.message
+        );
         return;
       }
+      recoveryTokens = null;
       setDone(true);
       try {
         window.history.replaceState(null, "", window.location.pathname);

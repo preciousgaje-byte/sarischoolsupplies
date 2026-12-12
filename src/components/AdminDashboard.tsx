@@ -7,12 +7,15 @@ import { categories, peso, products as defaultProducts, type Category, type Prod
 import { getSupabaseAdminClient } from "@/lib/supabase/client";
 import { mapProductRow } from "@/lib/store-sync";
 import type { Order, OrderAddress, OrderStatus, ReturnRequest } from "@/lib/store-types";
+import SupplierProfiles from "@/components/SupplierProfiles";
+import SalesTrend from "@/components/SalesTrend";
 
 type AdminTab =
   | "overview"
   | "orders"
   | "products"
   | "inventory"
+  | "suppliers"
   | "customers"
   | "transactions"
   | "reports"
@@ -833,6 +836,7 @@ export default function AdminDashboard() {
             ["orders", `Orders (${orders.length})`],
             ["products", `Products (${products.length})`],
             ["inventory", "Inventory"],
+            ["suppliers", "Suppliers"],
             ["customers", `Customers (${customersList.length})`],
             ["transactions", `Transactions (${orders.length})`],
             ["reports", "Reports"],
@@ -983,6 +987,9 @@ export default function AdminDashboard() {
                 </p>
               </div>
             </div>
+
+            {/* Sales trend line chart */}
+            <SalesTrend orders={orders} />
 
             {/* Analytics Row: 7-Day Sales Chart + Pipeline & Category Breakdown */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
@@ -1723,6 +1730,8 @@ export default function AdminDashboard() {
             </div>
           </div>
         )}
+
+        {tab === "suppliers" && <SupplierProfiles supabase={supabase} />}
 
         {tab === "customers" && (
           <div className="space-y-4">
