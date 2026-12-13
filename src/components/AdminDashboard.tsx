@@ -9,6 +9,7 @@ import { mapProductRow } from "@/lib/store-sync";
 import type { Order, OrderAddress, OrderStatus, ReturnRequest } from "@/lib/store-types";
 import SupplierProfiles from "@/components/SupplierProfiles";
 import SalesTrend from "@/components/SalesTrend";
+import SalesAnalytics from "@/components/SalesAnalytics";
 
 type AdminTab =
   | "overview"
@@ -990,6 +991,9 @@ export default function AdminDashboard() {
 
             {/* Sales trend line chart */}
             <SalesTrend orders={orders} />
+
+            {/* Sales dashboard with filters and year-to-month drill-down */}
+            <SalesAnalytics orders={orders} />
 
             {/* Analytics Row: 7-Day Sales Chart + Pipeline & Category Breakdown */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">

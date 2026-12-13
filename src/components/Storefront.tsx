@@ -2023,7 +2023,6 @@ function Footer({go,cat}:{go:(p:Page)=>void;cat:(c:string)=>void}){
         <p>Useful finds and better-desk ideas, occasionally.</p>
         <button onClick={()=>document.querySelector(".newsletter")?.scrollIntoView({behavior:"smooth"})}>Join our newsletter ↓</button>
         <button onClick={()=>go("support")}>Contact us</button>
-        <a href="/admin" style={{textAlign:"left"}}>Admin dashboard →</a>
       </section>
     </div>
     <small>© 2025 Sari School Supplies · A Sari-Smart department　 Prototype storefront · Local demo data</small>
