@@ -1,7 +1,8 @@
 'use client';
 // Sales dashboard for the Sari School Supplies admin Overview:
 // a filter bar (calendar view, year, month, payment method, order status),
-// summary cards, and a sales chart you can drill down from year level to month level.
+// summary cards, and a sales chart you can drill down: overall (all years) > year > month.
+// The year list always reaches back 3 years from today, even if those years have no orders yet.
 import { useMemo, useState } from 'react';
 
 type Order = Record<string, any>;
@@ -23,6 +24,7 @@ const defaultPayment = (o: Order): string => String(o.paymentMethod ?? o.payment
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const YEARS_BACK = 3;
 const W = 640, H = 270, PL = 54, PR = 16, PT = 22, PB = 30;
 
 const peso = (n: number) => '\u20B1' + Math.round(n).toLocaleString('en-PH');
@@ -38,6 +40,7 @@ function niceMax(v: number) {
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
 }
 
+type Level = 'overall' | 'year' | 'month';
 type Point = { label: string; title: string; revenue: number; orders: number };
 
 export default function SalesAnalytics({
@@ -47,7 +50,7 @@ export default function SalesAnalytics({
   getStatus = defaultStatus,
   getPayment = defaultPayment,
 }: Props) {
-  const [level, setLevel] = useState<'year' | 'month'>('year');
+  const [level, setLevel] = useState<Level>('overall');
   const [year, setYear] = useState(() => new Date().getFullYear());
   const [month, setMonth] = useState(() => new Date().getMonth());
   const [payment, setPayment] = useState('All');
@@ -55,27 +58,35 @@ export default function SalesAnalytics({
   const [hover, setHover] = useState<number | null>(null);
 
   const lists = useMemo(() => {
-    const ys = new Set<number>([new Date().getFullYear()]);
+    const thisYear = new Date().getFullYear();
+    let minYear = thisYear - YEARS_BACK;
+    let maxYear = thisYear;
     const ps = new Set<string>();
     const ss = new Set<string>();
     for (const o of orders || []) {
       const raw = getDate(o);
       if (raw) {
         const d = new Date(raw);
-        if (!isNaN(d.getTime())) ys.add(d.getFullYear());
+        if (!isNaN(d.getTime())) {
+          minYear = Math.min(minYear, d.getFullYear());
+          maxYear = Math.max(maxYear, d.getFullYear());
+        }
       }
       ps.add(getPayment(o));
       const st = getStatus(o);
       if (st) ss.add(st);
     }
+    const ys: number[] = [];
+    for (let y = maxYear; y >= minYear; y--) ys.push(y);
     return {
-      years: Array.from(ys).sort((a, b) => b - a),
+      years: ys,
       payments: Array.from(ps).sort(),
       statuses: Array.from(ss),
     };
   }, [orders, getDate, getPayment, getStatus]);
 
-  const { monthly, daily } = useMemo(() => {
+  const { yearly, monthly, daily } = useMemo(() => {
+    const yearlyMap = new Map<number, { revenue: number; orders: number }>();
     const monthlyBuckets = Array.from({ length: 12 }, () => ({ revenue: 0, orders: 0 }));
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const dailyBuckets = Array.from({ length: daysInMonth }, () => ({ revenue: 0, orders: 0 }));
@@ -88,8 +99,13 @@ export default function SalesAnalytics({
       const raw = getDate(o);
       if (!raw) continue;
       const d = new Date(raw);
-      if (isNaN(d.getTime()) || d.getFullYear() !== year) continue;
+      if (isNaN(d.getTime())) continue;
       const amount = getTotal(o);
+      const yb = yearlyMap.get(d.getFullYear()) ?? { revenue: 0, orders: 0 };
+      yb.revenue += amount;
+      yb.orders += 1;
+      yearlyMap.set(d.getFullYear(), yb);
+      if (d.getFullYear() !== year) continue;
       const m = monthlyBuckets[d.getMonth()];
       m.revenue += amount;
       m.orders += 1;
@@ -99,11 +115,19 @@ export default function SalesAnalytics({
         day.orders += 1;
       }
     }
-    return { monthly: monthlyBuckets, daily: dailyBuckets };
+    return { yearly: yearlyMap, monthly: monthlyBuckets, daily: dailyBuckets };
   }, [orders, year, month, payment, statusSel, getDate, getTotal, getStatus, getPayment]);
 
+  const yearsAsc = [...lists.years].reverse();
   const points: Point[] =
-    level === 'year'
+    level === 'overall'
+      ? yearsAsc.map((y) => ({
+          label: String(y),
+          title: String(y),
+          revenue: yearly.get(y)?.revenue ?? 0,
+          orders: yearly.get(y)?.orders ?? 0,
+        }))
+      : level === 'year'
       ? monthly.map((m, i) => ({ label: MONTHS[i], title: `${MONTHS_LONG[i]} ${year}`, ...m }))
       : daily.map((d, i) => ({ label: String(i + 1), title: `${MONTHS_LONG[month]} ${i + 1}, ${year}`, ...d }));
 
@@ -116,19 +140,26 @@ export default function SalesAnalytics({
   const plotW = W - PL - PR;
   const plotH = H - PT - PB;
   const slot = plotW / points.length;
-  const barW = Math.min(40, slot * 0.62);
+  const barW = Math.min(level === 'overall' ? 64 : 40, slot * 0.62);
   const barX = (i: number) => PL + slot * i + (slot - barW) / 2;
   const active = hover !== null ? points[hover] : null;
 
   function drill(i: number) {
-    setMonth(i);
-    setLevel('month');
+    if (level === 'overall') {
+      setYear(yearsAsc[i]);
+      setLevel('year');
+    } else {
+      setMonth(i);
+      setLevel('month');
+    }
     setHover(null);
   }
 
-  const scopeText = level === 'year' ? `Year level` : `Month level`;
+  const scopeText = level === 'overall' ? 'Overall' : level === 'year' ? 'Year level' : 'Month level';
   const subText =
-    level === 'year'
+    level === 'overall'
+      ? `All years from ${yearsAsc[0]} to ${yearsAsc[yearsAsc.length - 1]}. Select a bar to see that year month by month.`
+      : level === 'year'
       ? `Monthly breakdown for ${year}. Select a bar to see that month day by day.`
       : `Daily breakdown for ${MONTHS_LONG[month]} ${year}.`;
 
@@ -140,17 +171,20 @@ export default function SalesAnalytics({
       <div className="sa-filters">
         <label>
           <span>Calendar view</span>
-          <select value={level} onChange={(e) => { setLevel(e.target.value as 'year' | 'month'); setHover(null); }}>
+          <select value={level} onChange={(e) => { setLevel(e.target.value as Level); setHover(null); }}>
+            <option value="overall">Overall (all years)</option>
             <option value="year">Year</option>
             <option value="month">Month</option>
           </select>
         </label>
-        <label>
-          <span>Year</span>
-          <select value={year} onChange={(e) => { setYear(Number(e.target.value)); setHover(null); }}>
-            {lists.years.map((y) => <option key={y} value={y}>{y}</option>)}
-          </select>
-        </label>
+        {level !== 'overall' && (
+          <label>
+            <span>Year</span>
+            <select value={year} onChange={(e) => { setYear(Number(e.target.value)); setHover(null); }}>
+              {lists.years.map((y) => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </label>
+        )}
         {level === 'month' && (
           <label>
             <span>Month</span>
@@ -180,7 +214,7 @@ export default function SalesAnalytics({
         <div><dt>Total sales</dt><dd>{peso(totalSales)}</dd></div>
         <div><dt>Total orders</dt><dd>{totalOrders}</dd></div>
         <div><dt>Average order</dt><dd>{peso(avgOrder)}</dd></div>
-        <div><dt>Best {level === 'year' ? 'month' : 'day'}</dt><dd>{totalSales > 0 ? `${best.label}, ${peso(best.revenue)}` : 'None yet'}</dd></div>
+        <div><dt>Best {level === 'overall' ? 'year' : level === 'year' ? 'month' : 'day'}</dt><dd>{totalSales > 0 ? `${best.label}, ${peso(best.revenue)}` : 'None yet'}</dd></div>
       </dl>
 
       <div className="sa-chart-head">
@@ -191,6 +225,11 @@ export default function SalesAnalytics({
         {level === 'month' && (
           <button type="button" className="sa-back" onClick={() => { setLevel('year'); setHover(null); }}>
             Back to {year}
+          </button>
+        )}
+        {level === 'year' && (
+          <button type="button" className="sa-back" onClick={() => { setLevel('overall'); setHover(null); }}>
+            All years
           </button>
         )}
       </div>
@@ -215,7 +254,7 @@ export default function SalesAnalytics({
         })}
         {points.map((p, i) => {
           const h = p.revenue > 0 ? Math.max(3, (p.revenue / max) * plotH) : 0;
-          const clickable = level === 'year';
+          const clickable = level !== 'month';
           return (
             <g
               key={i}
@@ -227,13 +266,13 @@ export default function SalesAnalytics({
               onKeyDown={clickable ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drill(i); } } : undefined}
               tabIndex={clickable ? 0 : undefined}
               role={clickable ? 'button' : undefined}
-              aria-label={clickable ? `${p.title}: ${peso(p.revenue)}. Select to see daily sales.` : undefined}
+              aria-label={clickable ? `${p.title}: ${peso(p.revenue)}. Select to see the breakdown.` : undefined}
               style={{ cursor: clickable ? 'pointer' : 'default', outline: 'none' }}
             >
               <rect x={PL + slot * i} y={PT} width={slot} height={plotH} fill="transparent" />
               <rect x={barX(i)} y={PT + plotH - h} width={barW} height={h} rx={2}
                 className={hover === i ? 'sa-bar sa-on' : 'sa-bar'} />
-              {level === 'year' && p.revenue > 0 && (
+              {level !== 'month' && p.revenue > 0 && (
                 <text x={barX(i) + barW / 2} y={PT + plotH - h - 5} textAnchor="middle" className="sa-val">{short(p.revenue)}</text>
               )}
               <text x={PL + slot * i + slot / 2} y={H - 9} textAnchor="middle" className="sa-axis">{p.label}</text>

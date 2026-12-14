@@ -109,9 +109,9 @@ export default function AdminDashboard() {
     setTimeout(() => setToast((cur) => (cur === msg ? "" : cur)), 2500);
   };
 
-  const fetchAdminData = useCallback(async () => {
+  const fetchAdminData = useCallback(async (silent = false) => {
     if (!supabase) return;
-    setLoadingData(true);
+    if (!silent) setLoadingData(true);
     setDataError("");
     try {
       const [prodRes, ordRes, retRes] = await Promise.all([
@@ -315,6 +315,15 @@ export default function AdminDashboard() {
       setLiveSynced(false);
       void supabase.removeChannel(channel);
     };
+  }, [supabase, isAdmin, fetchAdminData]);
+
+  // Backup refresh: reload orders every 30 seconds, in case Realtime is not turned on in Supabase.
+  useEffect(() => {
+    if (!supabase || !isAdmin) return;
+    const timer = setInterval(() => {
+      void fetchAdminData(true);
+    }, 30000);
+    return () => clearInterval(timer);
   }, [supabase, isAdmin, fetchAdminData]);
 
   const handleSignIn = async (e: FormEvent) => {
@@ -595,6 +604,11 @@ export default function AdminDashboard() {
   const openReturns = returns.filter(
     (r) => r.status === "Requested" || r.status === "Under review"
   ).length;
+  // Orders marked Return/Refund that have no matching return request saved in Supabase
+  const returnOrderIds = new Set(returns.map((r) => r.orderId));
+  const refundOrdersNoRequest = orders.filter(
+    (o) => o.status === "Return/Refund" && !returnOrderIds.has(o.id)
+  );
 
   // Customers aggregated from orders
   const customerMap = new Map<
@@ -692,15 +706,17 @@ export default function AdminDashboard() {
     notify(`Exported ${filename}`);
   };
 
-  // Last 7 days revenue & order count
+  // Last 7 days revenue & order count (days are matched by LOCAL date, so today's orders show up today)
+  const localDayKey = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const last7Days = Array.from({ length: 7 }, (_, idx) => {
     const d = new Date();
     d.setHours(0, 0, 0, 0);
     d.setDate(d.getDate() - (6 - idx));
-    const key = d.toISOString().slice(0, 10);
+    const key = localDayKey(d);
     const label = d.toLocaleDateString("en-PH", { weekday: "short" });
     const dayOrders = activeOrders.filter(
-      (o) => new Date(o.createdAt).toISOString().slice(0, 10) === key
+      (o) => localDayKey(new Date(o.createdAt)) === key
     );
     const revenue = dayOrders.reduce((s, o) => s + o.total, 0);
     return { key, label, count: dayOrders.length, revenue };
@@ -1565,6 +1581,7 @@ export default function AdminDashboard() {
         )}
 
         {tab === "returns" && (
+          <div className="space-y-4">
           <div className="bg-white border border-[var(--line)] rounded divide-y divide-[var(--line)]">
             {returns.map((r) => (
               <div
@@ -1601,6 +1618,58 @@ export default function AdminDashboard() {
                 No return requests yet.
               </p>
             )}
+          </div>
+
+          {refundOrdersNoRequest.length > 0 && (
+            <div className="bg-white border border-[var(--line)] rounded">
+              <div className="p-4 border-b border-[var(--line)] text-xs">
+                <strong className="text-sm">
+                  Orders marked Return/Refund without request details ({refundOrdersNoRequest.length})
+                </strong>
+                <p className="text-[var(--muted)] mt-1">
+                  These orders have the Return/Refund status, but no matching return request was found in Supabase.
+                  You can still change their status here.
+                </p>
+              </div>
+              <div className="divide-y divide-[var(--line)]">
+                {refundOrdersNoRequest.slice(0, 50).map((o) => (
+                  <div
+                    key={o.id}
+                    className="p-4 flex flex-wrap items-center justify-between gap-3 text-xs"
+                  >
+                    <div>
+                      <strong className="text-sm">{o.id}</strong>
+                      <span className="text-[var(--muted)]">
+                        {" "}· {o.address.firstName} {o.address.lastName} ·{" "}
+                        {new Date(o.createdAt).toLocaleDateString("en-PH")}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-3">
+                      <strong>{peso(o.total)}</strong>
+                      <select
+                        value={o.status}
+                        onChange={(e) =>
+                          void updateOrderStatus(o.id, e.target.value as OrderStatus)
+                        }
+                        className="p-1.5 border border-[var(--line)] rounded bg-[var(--paper)] text-xs font-semibold"
+                      >
+                        {ORDER_STATUSES.map((st) => (
+                          <option key={st} value={st}>
+                            {st}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {refundOrdersNoRequest.length > 50 && (
+                <p className="p-3 text-[11px] text-[var(--muted)] text-center border-t border-[var(--line)]">
+                  Showing the first 50 of {refundOrdersNoRequest.length}.
+                </p>
+              )}
+            </div>
+          )}
           </div>
         )}
 
