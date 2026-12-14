@@ -516,7 +516,7 @@ export default function Storefront({initialProducts = defaultProducts}:{initialP
               const {error:retErr}=await createReturnRequestInSupabase(supabase, user?.id ?? null, newReturn)
               if(retErr){
                 console.warn("Could not save return request:",retErr)
-                setToast("Your return could not be saved to the store. Please try again.")
+                setToast(`Your return could not be saved: ${String((retErr as { message?: string }).message ?? retErr)}`)
                 return
               }
               await updateOrderStatusInSupabase(supabase, order.id, "Return/Refund")
@@ -1219,7 +1219,7 @@ function Account({user,supabase,profile,setProfile,address,setAddress,orders,set
       const {error:retErr}=await createReturnRequestInSupabase(supabase, user?.id ?? null, newReturn)
       if(retErr){
         console.warn("Could not save return request:",retErr)
-        setNotice("Your return could not be saved to the store. Please try again.")
+        setNotice(`Your return could not be saved: ${String((retErr as { message?: string }).message ?? retErr)}`)
         return
       }
       await updateOrderStatusInSupabase(supabase, orderId, "Return/Refund")
